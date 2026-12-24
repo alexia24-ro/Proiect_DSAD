@@ -22,3 +22,25 @@
 - broad jump_cm – săritura în lungime de pe loc, măsurată în centimetri.
 
 - class – categoria finală de performanță fizică (variabila țintă): de la A (cea mai bună performanță) până la D (cea mai slabă).
+
+## Preprocesarea si curatarea datelor
+Setul de date brut (`bodyPerformance.csv`) conține inițial **13.393 de rânduri și 12 coloane** (10 variabile numerice continue, `gender` și variabila țintă `class`).
+
+În urma auditului de calitate și a regulilor de validare fiziologică, nu s-au identificat valori lipsă (`NaN`), dar au fost eliminate **21 de rânduri** invalide:
+- **1 duplicat exact**;
+- **5 erori de tensiune arterială** (`diastolic <= 0`, `systolic <= 0` sau `diastolic >= systolic`);
+- **13 valori 0 imposibile** la testele fizice (`gripForce` sau `broad jump_cm`);
+- **2 erori extreme de flexibilitate** (`sit and bend forward_cm > 100` sau `< -40`), păstrând valorile negative moderate valide fiziologic.
+
+**Rezultat:** au rămas **13.372 de rânduri curate** pentru etapele următoare (EDA, ACP și LDA).
+
+
+
+
+
+
+
+
+
+
+
