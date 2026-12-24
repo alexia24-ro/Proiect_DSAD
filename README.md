@@ -1,6 +1,8 @@
 # Proiect_DSAD
 
 ## Ce inseamna fiecare coloana in parte
+- age
+- gender
 - height_cm – înălțimea persoanei, în centimetri.
 
 - weight_kg – greutatea corporală, în kilograme.
