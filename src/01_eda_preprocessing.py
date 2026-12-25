@@ -47,6 +47,10 @@ desc=desc[['count', 'mean', 'median', 'std','min','25%','50%','75%','max','skewn
 desc.round(3).to_csv('../outputs/tables/statistica_descriptiva.csv')
 print('\nStatistici descriptive salvate in outputs/tables/statistica_descriptiva.csv')
 
+# echilibrul claselor si distributia genului
+print('\nDistributie class:\n', df_clean['class'].value_counts())
+print('\nDistributia genului: \n', df_clean['gender'].value_counts())
+
 
 
 
