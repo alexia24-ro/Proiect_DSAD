@@ -34,9 +34,20 @@ Setul de date brut (`bodyPerformance.csv`) conține inițial **13.393 de rândur
 
 **Rezultat:** au rămas **13.372 de rânduri curate** pentru etapele următoare (EDA, ACP și LDA).
 
+## Statistici descriptive si distributii
+Pentru cele 10 variabile numerice continue au fost calculate statisticile descriptive (`count`, `mean`, `median`, `std`, `min`, cuartilele `25%`/`50%`/`75%`, `max`, `skewness` și `kurtosis`), rotunjite la 3 zecimale și salvate în `outputs/tables/statistica_descriptiva.csv`.
 
+De asemenea, a fost verificat echilibrul claselor (`class`: A-D)și distribuția genului (`gender`: M/F) pentru a confirma că datele sunt reprezentative pentru etapele de ACP și LDA.
 
+### Distributie class (`class`)
+- A    3345
+- B    3344
+- C    3343
+- D    3340
 
+### Distributia genului (`gender`)
+- M    8457
+- F    4915
 
 
 
