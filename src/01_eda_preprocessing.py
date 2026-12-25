@@ -29,3 +29,47 @@ print(f"Erori extreme flexibilitate (>100 sau <-40 cm): {mask_flex_extreme.sum()
 
 df_clean = df_clean[~(mask_bp_invalid | mask_zero_invalid | mask_flex_extreme)].copy()
 print(f'\nDimensiuni dupa curatare: {df_clean.shape[0]} randuri (eliminate: {df.shape[0] - df_clean.shape[0]})')
+
+# pastrez doar col numerice
+num_cols=[
+    'age', 'height_cm','weight_kg','body fat_%','diastolic','systolic','gripForce'
+    ,'sit and bend forward_cm','sit-ups counts','broad jump_cm'
+]
+# std-standard deviation sau cat se imprastie valorile in jurul mediei
+# skewness sau asimetria, imi arata in ce parte este deformata distributia datelor
+# kurtosis sau aplatizare, imi arata cum e vf distributiei (lepto, mezo, plati)
+# statistica descriptiva, salvare .csv
+desc=df_clean[num_cols].describe().T
+desc['median']=df_clean[num_cols].median()
+desc['skewness']=df_clean[num_cols].skew()
+desc['kurtosis']=df_clean[num_cols].kurtosis()
+desc=desc[['count', 'mean', 'median', 'std','min','25%','50%','75%','max','skewness', 'kurtosis']]
+desc.round(3).to_csv('../outputs/tables/statistica_descriptiva.csv')
+print('\nStatistici descriptive salvate in outputs/tables/statistica_descriptiva.csv')
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
