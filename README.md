@@ -49,7 +49,9 @@ De asemenea, a fost verificat echilibrul claselor (`class`: A-D)și distribuția
 - M    8457
 - F    4915
 
-### 1. Matricea de corelație - Concluzii
+## Concluzii figuri
+
+### 1. Matricea de corelație 
 -  **Corelații pozitiv puternice** (variabile care cresc împreună):
 - `gripForce` cu `broad jump_cm` (**0.75**) și `sit-ups counts` cu `broad jump_cm` (**0.75**) - performanța de forță și explozie este strâns legată;
 - `height_cm` cu `gripForce` (**0.74**), `weight_kg` (**0.73**) și `broad jump_cm` (**0.68**);
@@ -62,7 +64,7 @@ De asemenea, a fost verificat echilibrul claselor (`class`: A-D)și distribuția
 
 Aceste corelații confirmă că setul de date este foarte potrivit pentru **ACP**, permițând reducerea dimensionalității fără pierdere semnificativă de informație.
 
-### 2. Distribuția variabilelor pe clase - Concluzii
+### 2. Distribuția variabilelor pe clase 
 - **Cele mai discriminative variabile** (care separă cel mai clar clasele `A–D` pentru **LDA**):
 - `sit and bend forward_cm` (flexibilitatea) și `sit-ups counts` (abdomenele) prezintă cea mai evidentă separare în trepte: valorile mediane scad constant de la clasa `A` la clasa `D`;
 - `broad jump_cm` (săritura în lungime) urmează același trend descrescător de la `A` la `D`, dar cu o suprapunere mai mare între cutii;
