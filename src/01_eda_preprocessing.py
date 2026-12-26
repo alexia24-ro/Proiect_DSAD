@@ -61,6 +61,25 @@ plt.tight_layout()
 plt.savefig('../outputs/figures/correlation_heatmap.png')
 plt.show()
 
+# boxplot
+fig, ax=plt.subplots(2, 5, figsize=(20,8))
+ax=ax.flatten()
+# flatten() face ca forma initiala de tabel al lui ax sa se transforme intr un fel de vector pe care sa l parcurg cu for
+for i, col in enumerate(num_cols):
+    sns.boxplot(data=df_clean, x="class", y=col, order=["A", "B", "C", "D"], palette="Set2", hue="class", ax=ax[i],
+                legend=False)
+    ax[i].set_title(col)
+    ax[i].set_xlabel("")
+    ax[i].set_ylabel("")
+
+plt.suptitle('Distributia variabilelor numerice pe clase (A-D)', fontsize=14)
+plt.tight_layout()
+plt.savefig('../outputs/figures/correlation_boxplot.png')
+plt.show()
+
+# salvare dataset curatat pt pca si lda
+df_clean.to_csv("../data/processed/body_performance_clean.csv", index=False)
+print("Setul curatat a fost salvat in data/processed/body_performance_clean.csv")
 
 
 
