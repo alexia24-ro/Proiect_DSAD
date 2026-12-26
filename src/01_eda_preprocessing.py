@@ -51,6 +51,16 @@ print('\nStatistici descriptive salvate in outputs/tables/statistica_descriptiva
 print('\nDistributie class:\n', df_clean['class'].value_counts())
 print('\nDistributia genului: \n', df_clean['gender'].value_counts())
 
+# heatmap corelatii intre var numerice
+plt.figure(figsize = (10,10))
+corelatii=df_clean[num_cols].corr()
+# corr() ia var 2 cate 2 si le compara
+sns.heatmap(corelatii, annot=True, fmt='.2f', cmap='coolwarm', center=0)
+plt.title('Matricea de corelatie intre variabilele numerice')
+plt.tight_layout()
+plt.savefig('../outputs/figures/correlation_heatmap.png')
+plt.show()
+
 
 
 
