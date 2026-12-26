@@ -77,6 +77,10 @@ plt.tight_layout()
 plt.savefig('../outputs/figures/correlation_boxplot.png')
 plt.show()
 
+# salvare dataset curatat pt pca si lda
+df_clean.to_csv("../data/processed/body_performance_clean.csv", index=False)
+print("Setul curatat a fost salvat in data/processed/body_performance_clean.csv")
+
 
 
 
