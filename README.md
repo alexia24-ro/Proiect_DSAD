@@ -73,7 +73,46 @@ Aceste corelații confirmă că setul de date este foarte potrivit pentru **ACP*
 - **Variabile cu putere mică de separare individuală:** `height_cm`, `diastolic` și `systolic` au distribuții aproape identice între cele patru clase, în timp ce `gripForce`, `weight_kg` și `age` prezintă doar diferențe ușoare și suprapuneri mari.
 - **Outlieri:** există valori extreme (puncte izolate în afara mustăților) la majoritatea variabilelor - de exemplu la `body fat_%` în clasa `A` (~78%), la `systolic` (>180) și la `sit and bend forward_cm` în clasa `D` (<-20 cm) - reprezentând cazuri reale neobișnuite.
 
+## Analiza în componente principale (ACP)
 
+### 1. Teste de adecvare a datelor (KMO, Bartlett, Determinant)
+Pe cele 10 variabile numerice standardizate ($N = 13.372$), testele preliminare confirmă că ACP este justificată statistic:
 
+| Test / Indicator | Valoare | Concluzie scurtă |
+| :--- | :---: | :--- |
+| **KMO global** | **0.735** (`0.7353`) | Adecvare medie-bună (*middling*), acceptabilă pentru ACP. |
+| **Bartlett – Chi-pătrat ($\chi^2$)** | **84303.19** | Respingem $H_0$ (matrice identitate); există corelații semnificative. |
+| **Bartlett – p-value** | **0.0** ($p < 0.001$) | Semnificație statistică foarte puternică. |
+| **Determinant matrice corelație** | **0.0018** (`~0.002`) | Multicoliniaritate utilă, fără coliniaritate degenerată. |
 
+- Cele mai bune valori KMO individuale apar la probele fizice de bază (`broad jump_cm`: **0.875**, `gripForce`: **0.845**, `sit-ups counts`: **0.830**, `height_cm`: **0.772**), iar restul rămân peste pragul minim de 0.60 (`sit and bend forward_cm`: 0.669, `age`: 0.645, `systolic`: 0.636, `body fat_%`: 0.610, `weight_kg`: 0.607, `diastolic`: 0.605).
 
+### 2. Varianța explicată și selecția numărului de componente
+
+| Componentă | Valoare proprie ($\lambda$) | Procent varianță (%) | Varianță cumulată (%) | Notă |
+| :--- | :---: | :---: | :---: | :--- |
+| **PC 1** | 4.19 | 41.91 | 41.91 | Reținut (Kaiser & prag 80%) |
+| **PC 2** | 2.06 | 20.63 | 62.54 | Reținut (Kaiser & prag 80%) |
+| **PC 3** | 1.21 | 12.14 | 74.68 | Reținut (Kaiser & prag 80%) |
+| **PC 4** | 0.79 | 7.90 | 82.58 | Reținut doar prin pragul de 80% |
+| **PC 5** | 0.64 | 6.42 | 89.00 | Coadă / rezidual |
+| **PC 6** | 0.32 | 3.17 | 92.16 | Rezidual |
+| **PC 7** | 0.30 | 3.02 | 95.18 | Rezidual |
+| **PC 8** | 0.21 | 2.13 | 97.31 | Rezidual |
+| **PC 9** | 0.17 | 1.69 | 99.01 | Rezidual |
+| **PC 10** | 0.10 | 0.99 | 100.00 | Rezidual |
+
+- **Criteriul Kaiser ($\lambda > 1$):** indică **3 componente** (`PC 1`–`PC 3`), cu **74.68%** din varianța totală.
+- **Pragul de 80% varianță explicată:** indică **4 componente** (`PC 1`–`PC 4`), cu **82.58%** din varianța totală (`PC 4` are $\lambda = 0.79 < 1$, deci se menționează explicit că intră prin criteriul de acoperire a informației, nu prin Kaiser).
+
+### 3. Interpretarea componentelor principale (pe baza loadings, $\cos^2$ și contribuții)
+- **PC 1 (41.91%) – Capacitate fizică & talie vs. grăsime corporală:** încărcări pozitive mari pe `broad jump_cm` (0.90), `gripForce` (0.89), `height_cm` (0.86), `sit-ups counts` (0.77) și `weight_kg` (0.69), opuse lui `body fat_%` (-0.68) și `age` (-0.42).
+- **PC 2 (20.63%) – Profil cardiovascular / tensiune arterială:** dominat de `systolic` (0.74) și `diastolic` (0.73), cu aport secundar de `age` (0.54) și `weight_kg` (0.43).
+- **PC 3 (12.14%) – Mobilitate / flexibilitate:** condus de `sit and bend forward_cm` (0.74), alături de componente tensionale (`diastolic` 0.44, `systolic` 0.42).
+- **PC 4 (7.90%) – Axa vârstă vs. adipozitate relativă:** contrast între `age` (0.66) și `body fat_%` (-0.48).
+- **Calitatea reprezentării ($\cos^2$ total):** toate cele 10 variabile sunt bine acoperite în spațiul celor 4 componente (între **0.721** la `sit and bend forward_cm` și **0.918** la `age`).
+
+### 4. Observații pe scoruri și concluzie pentru proiect
+- Pe **PC 1** se vede o tendință clară de delimitare pe `gender` (`M` tinde spre valori pozitive, `F` spre valori negative, în linie cu forța și talia), în timp ce clasele `A–D` se suprapun destul de mult pe primele axe.
+- Fiind o metodă nesupravegheată, **ACP** reduce bine dimensionalitatea și zgomotul (4 axe = **82.58%** din varianță), dar nu înlocuiește **LDA** pentru separarea efectivă a claselor țintă.
+- Exporturile brute (`scores`, `loadings`, `contributii`, `cos2`) rămân în `outputs/`, iar tabelele detaliate pot fi păstrate separat în `docs/pca_summary.md` pentru a nu încărca README-ul.
