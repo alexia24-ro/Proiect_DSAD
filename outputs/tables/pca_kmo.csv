@@ -1,0 +1,11 @@
+Variabila,KMO individual
+age,0.645
+height_cm,0.772
+weight_kg,0.607
+body fat_%,0.61
+diastolic,0.605
+systolic,0.636
+gripForce,0.845
+sit and bend forward_cm,0.669
+sit-ups counts,0.83
+broad jump_cm,0.875
