@@ -175,9 +175,3 @@ plt.title("Scoruri ACP (PC1 si PC2) - colorare dupa gen")
 plt.tight_layout()
 plt.savefig("outputs/figures/pca_scatter_gender.png", dpi=200)
 plt.close()
-
-
-# cos2=(loadings**2).div(comunalitati, axis=0).fillna(0)
-# df_cos2=pd.DataFrame(cos2, index=coloane_numerice, columns=["PC"+str(i+1) for i in range(k)])
-# df_cos2.round(3).to_csv("outputs/tables/pca_cos2.csv")
-
