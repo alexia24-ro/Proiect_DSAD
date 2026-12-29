@@ -43,15 +43,15 @@ df_kmo.to_csv("outputs/tables/pca_kmo.csv", index=False)
 bartlett_chi2, bartlett_p = calculate_bartlett_sphericity(date_standardizate)
 
 print("\nTestul Bartlett:")
-print("Chi-patrat:", round(bartlett_chi2, 3))
-print("p-value:", round(bartlett_p, 3))
+print("Chi-patrat:", round(bartlett_chi2, 6))
+print("p-value:", round(bartlett_p, 6))
 
 
 # Determinantul matricei de corelatie
 # Un determinant foarte apropiat de 0 poate indica multicoliniaritate ridicata.
 determinant = np.linalg.det(matr_corelatie)
 
-print("\nDeterminantul matricei de corelatie:", round(determinant, 3))
+print("\nDeterminantul matricei de corelatie:", round(determinant, 6))
 
 
 # Salvam rezultatele testelor intr-un tabel
@@ -157,14 +157,8 @@ df_scoruri.to_csv("outputs/tables/pca_scores.csv", index=False)
 
 
 #Scatter plot pentru PC1 si PC2, colorat dupa clasa
-df_plot=pd.DataFrame({
-    "PC1": scoruri[:,0],
-    "PC2": scoruri[:,1],
-    "class": date["class"]
-})
-
-sns.scatterplot(data=df_plot, x="PC1", y="PC2", hue="class", alpha=0.5, s=15)
-plt.title("Scoruri ACP (PC1 vs PC2)")
+sns.scatterplot(data=df_scoruri, x="PC1", y="PC2", hue="class", alpha=0.5, s=15)
+plt.title("Scoruri ACP (PC1 si PC2)")
 plt.savefig("outputs/figures/pca_scatter_plot.png", dpi=200)
 plt.close()
 
