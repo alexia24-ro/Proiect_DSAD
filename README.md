@@ -116,3 +116,70 @@ Pe cele 10 variabile numerice standardizate ($N = 13.372$), testele preliminare 
 - Reprezentarea observațiilor în planul PC1–PC2 indică o tendință de diferențiere în funcție de gen, în timp ce clasele A–D prezintă o suprapunere considerabilă pe primele două componente. Acest rezultat sugerează că primele două componente, deși surprind o parte importantă din variabilitatea totală, nu separă suficient de clar clasele de performanță fizică.
 - Fiind o metodă nesupravegheată, **ACP** permite reducerea dimensionalității de la 10 variabile inițiale la 4 componente principale, păstrând 82,58% din variabilitatea totală. Deoarece obiectivul ACP nu este separarea claselor, suprapunerea observată în scatter plot justifică explorarea unei metode supervizate precum LDA (Analiza Discriminantă Liniară), care utilizează etichetele claselor pentru identificarea unor direcții cu putere discriminantă mai mare.
 - Exporturile brute (`scores`, `loadings`, `contributii`, `cos2`) rămân în `outputs/`, iar tabelele detaliate pot fi păstrate separat în `docs/pca_summary.md` pentru a nu încărca README-ul.
+
+## Analiza Discriminantă Liniară (LDA)
+
+### 1. Verificarea ipotezelor (VIF și ANOVA univariată)
+Înainte de antrenarea modelului LDA pe cele 10 variabile numerice ($N = 13.372$), au fost verificate multicoliniaritatea și puterea individuală de separare a claselor (`A`, `B`, `C`, `D`):
+
+- **Multicoliniaritate (VIF):** toate cele 10 variabile au valori **VIF < 5** (cele mai mari valori apar la `weight_kg`: **4.884**, `broad jump_cm`: **4.381**, `gripForce`: **4.337** și `height_cm`: **4.293**, iar cea mai mică la `sit and bend forward_cm`: **1.254**), ceea ce confirmă lipsa unei multicoliniarități severe.
+- **ANOVA univariată (Testul F):** toate variabilele prezintă diferențe semnificative statistic între mediile celor 4 clase ($p < 0.001$). Cei mai puternici predictori individuali sunt:
+  - `sit and bend forward_cm` (**F = 2747.36**)
+  - `sit-ups counts` (**F = 1190.14**)
+  - `body fat_%` (**F = 718.10**)
+  - `broad jump_cm` (**F = 339.66**)
+  - `weight_kg` (**F = 257.74**)
+  - La polul opus, `systolic` (**F = 9.90**), `height_cm` (**F = 13.24**), `age` (**F = 23.86**) și `diastolic` (**F = 25.42**) au putere slabă de separare individuală.
+
+### 2. Antrenarea modelului și funcțiile discriminante
+Setul de date a fost împărțit stratificat în **80% Train (10.697 observații)** și **20% Test (2.675 observații)**, păstrând proporțiile echilibrate ale claselor (`~25%` fiecare). Standardizarea (`StandardScaler`) a fost învățată exclusiv pe setul de antrenare (`fit_transform` pe train, `transform` pe test) pentru a evita *data leakage*.
+
+Având 4 clase (`A`, `B`, `C`, `D`), LDA extrage **3 funcții discriminante** ($\min(k - 1, p) = 3$):
+
+| Funcție discriminantă | Procent varianță discriminată (%) | Varianță cumulată (%) |
+| :--- | :---: | :---: |
+| **LD1** | **98.47** | 98.47 |
+| **LD2** | 1.43 | 99.90 |
+| **LD3** | 0.10 | 100.00 |
+
+- **Interpretarea lui LD1 (matricea de structură):** prima funcție concentrează aproape toată puterea de separare (**98.47%**) și este corelată puternic negativ cu `sit and bend forward_cm` (**-0.799**), `sit-ups counts` (**-0.585**) și `broad jump_cm` (**-0.332**), respectiv pozitiv cu `body fat_%` (**+0.464**) și `weight_kg` (**+0.305**).
+- **Centroizii claselor pe LD1** sunt ordonați monoton de la performanța maximă la cea mai slabă: **A (`-1.466`)** $\rightarrow$ **B (`-0.553`)** $\rightarrow$ **C (`+0.140`)** $\rightarrow$ **D (`+1.882`)**.
+
+![Matricea de structură LDA](outputs/figures/lda/lda_structure_matrix.png)
+
+![Proiecția LD1 vs LD2 cu centrele claselor](outputs/figures/lda/lda_scatter_ld1_ld2.png)
+
+### 3. Evaluarea performanței și validarea modelului
+Performanța modelului LDA (10 variabile numerice) a fost evaluată pe setul de test și validată prin **10-Fold Stratified Cross-Validation** (cu standardizare separată pe fiecare fold):
+
+| Metrică | Valoare |
+| :--- | :---: |
+| **Test Accuracy (20% test)** | **61.01%** (`0.6101`) |
+| **Cohen's Kappa** | **0.4801** |
+| **10-Fold CV Accuracy (Medie ± SD)** | **60.45% ± 1.06%** (`0.6045 ± 0.0106`) |
+
+| Clasă | Precision | Recall | F1-score | Support |
+| :---: | :---: | :---: | :---: | :---: |
+| **A** | 0.6518 | 0.7220 | 0.6851 | 669 |
+| **B** | 0.4382 | 0.4185 | 0.4281 | 669 |
+| **C** | 0.5315 | 0.5680 | 0.5491 | 669 |
+| **D** | 0.8431 | 0.7320 | 0.7837 | 668 |
+
+- **Analiza matricei de confuzie:** clasele extreme sunt foarte bine identificate — **A** (Recall **72.2%**, **0%** confundate cu `D`) și **D** (Recall **73.2%**, doar **1.5%** confundate cu `A`). Majoritatea erorilor apar între clasele adiacente cu profiluri fizice apropiate: `B` este confundată frecvent cu `A` (**27.2%**) și `C` (**28.7%**), iar `C` cu `B` (**22.0%**) și `D` (**11.4%**).
+- **Stabilitate:** rezultatul foarte apropiat dintre Test Accuracy (**61.01%**) și 10-Fold CV (**60.45% ± 1.06%**) confirmă că modelul este stabil și nu suferă de *overfitting*.
+
+![Matrice de confuzie LDA](outputs/figures/lda/lda_confusion_matrix.png)
+
+### 4. Analiză comparativă și concluzii LDA
+Pentru a evalua impactul variabilei `gender` și legătura dintre ACP și LDA, au fost comparate trei variante pe același split Train/Test:
+
+| Model | Test Accuracy (%) | Observație |
+| :--- | :---: | :--- |
+| **LDA (10 variabile numerice)** | **61.01%** | Modelul de bază |
+| **LDA (+ `gender` codificat 0/1)** | **61.76%** | Creștere de **+0.75 pp** (baremele fizice diferă în funcție de gen) |
+| **PCA (4 componente) + LDA** | **55.07%** | Scădere de **-5.94 pp** față de variabilele originale |
+
+![Comparație acuratețe modele LDA](outputs/figures/lda/lda_comparatie_modele.png)
+
+- **Legătura dintre ACP și LDA:** aplicarea LDA pe cele 4 componente principale reținute în ACP (care păstrează 82.58% din varianța totală) duce la o scădere a acurateței de la **61.01%** la **55.07%**. Acest lucru ilustrează diferența fundamentală dintre cele două metode: **ACP** este nesupervizată și maximizează varianța totală indiferent de clasă, în timp ce **LDA** folosește etichetele `A–D` pentru a construi direct axele cu putere maximă de discriminare.
+- Toate tabelele și graficele rezultate din analiza LDA sunt salvate separat în `outputs/tables/lda/` și `outputs/figures/lda/`.
