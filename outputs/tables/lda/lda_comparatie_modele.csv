@@ -1,0 +1,4 @@
+Model,Test_Accuracy
+LDA (10 var),0.6101
+LDA (+ gender),0.6176
+PCA (4 comp.) + LDA,0.5507

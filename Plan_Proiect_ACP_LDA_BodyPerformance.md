@@ -113,7 +113,6 @@ body-performance-acp-lda/
 **Responsabilități concrete:**
 1. **Verificarea ipotezelor specifice LDA (teste obligatorii):**
    - **Multicoliniaritate (VIF – Variance Inflation Factor):** verifică dacă există variabile redundante sever (ex. `height_cm`, `weight_kg`, `body fat_%`).
-   - **Testul Box's M** pentru omogenitatea matricelor de varianță-covarianță între clasele `A, B, C, D`. *(Notă importantă: pe $N > 13.000$, Box's M respinge frecvent $H_0$ cu $p < 0.001$ chiar și la diferențe mici — acesta este un motiv excelent să compari **LDA** cu **QDA – Quadratic Discriminant Analysis**!)*
    - Verificarea separării mediilor pe clase (**ANOVA univariată / testul F** pentru fiecare predictor, arătând ce variabile diferă semnificativ între clase).
 2. **Pregătirea modelării fără data leakage:**
    - Împărțire stratificată **Train / Test (80% / 20%)** pe `class`.
@@ -131,8 +130,7 @@ body-performance-acp-lda/
    - **Curbe ROC & scoruri AUC (One-vs-Rest)** pentru cele 4 clase.
    - **Experimente comparative (plus-valoare mare la notă):**
      1. LDA **fără `gender`** vs. LDA **cu `gender` (0/1)** — arată cu cât crește acuratețea (în sport, baremele diferă după gen!).
-     2. **LDA vs. QDA** (justificat direct de rezultatul testului Box's M).
-     3. **LDA pe variabilele originale** vs. **LDA pe componentele principale (ACP)** de la Studentul 2 — concluzie excelentă care leagă cele două jumătăți ale proiectului!
+     2. **LDA pe variabilele originale** vs. **LDA pe componentele principale (ACP)** de la Studentul 2 — concluzie excelentă care leagă cele două jumătăți ale proiectului!
 5. **Vizualizări cheie salvate în `outputs/figures/`:**
    - **Scatter plot LD1 vs. LD2** cu centroizii celor 4 clase și frontierele de decizie.
    - **Heatmap Matrice de Confuzie** (Test set).

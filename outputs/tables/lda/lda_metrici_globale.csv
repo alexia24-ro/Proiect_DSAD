@@ -1,0 +1,5 @@
+Metrica,Valoare
+Test Accuracy,0.6101
+Cohen's Kappa,0.4801
+10-Fold CV Mean,0.6045
+10-Fold CV SD,0.0106
