@@ -182,4 +182,3 @@ Pentru a evalua impactul variabilei `gender` și legătura dintre ACP și LDA, a
 ![Comparație acuratețe modele LDA](outputs/figures/lda/lda_comparatie_modele.png)
 
 - **Legătura dintre ACP și LDA:** aplicarea LDA pe cele 4 componente principale reținute în ACP (care păstrează 82.58% din varianța totală) duce la o scădere a acurateței de la **61.01%** la **55.07%**. Acest lucru ilustrează diferența fundamentală dintre cele două metode: **ACP** este nesupervizată și maximizează varianța totală indiferent de clasă, în timp ce **LDA** folosește etichetele `A–D` pentru a construi direct axele cu putere maximă de discriminare.
-- Toate tabelele și graficele rezultate din analiza LDA sunt salvate separat în `outputs/tables/lda/` și `outputs/figures/lda/`.
